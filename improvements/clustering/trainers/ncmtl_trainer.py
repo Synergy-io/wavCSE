@@ -24,8 +24,8 @@ class MultiTasksModelTrainerNCMTL(MultiTasksModelTrainer):
 
     def __init__(self, *args, ncmtl_cfg: dict, **kwargs):
         super().__init__(*args, **kwargs)
-        if len(set(self.task_array)) != self.num_tasks or not set(self.task_array) <= {"ks", "si", "er"}:
-            raise ValueError("NCMTL requires unique tasks from ks, si, er")
+        if len(set(self.task_array)) != self.num_tasks or not set(self.task_array) <= self.model.SUPPORTED_TASKS:
+            raise ValueError("NCMTL requires unique tasks from ks, si, er, ic")
 
         self.label_smoothing = float(self.training_cfg.get("label_smoothing", 0.0))
         if not 0.0 <= self.label_smoothing < 1.0:
@@ -474,7 +474,7 @@ class MultiTasksModelTrainerNCMTL(MultiTasksModelTrainer):
             summary = {
                 "task_type": self.task_type,
                 "sharing_granularity": "row",
-                "strategy": "closest_pair" if self.num_tasks == 3 else "pair_distance_gate",
+                "strategy": "closest_pair" if self.num_tasks >= 3 else "pair_distance_gate",
                 "row_warmup_mode": self.row_warmup_mode,
                 "frozen": self.row_task_sharing.initialized,
                 "frozen_epoch": self.row_task_sharing.assignment_epoch,

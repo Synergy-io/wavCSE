@@ -126,7 +126,7 @@ def main():
         "--task_type",
         type=str,
         default="ks_si_er",
-        help="Unique tasks from ks, si, er, separated by underscores",
+        help="Unique tasks from ks, si, er, ic, separated by underscores",
     )
     parser.add_argument(
         "--config",
@@ -149,8 +149,8 @@ def main():
     args = parser.parse_args()
 
     tasks = args.task_type.split("_")
-    if not tasks or len(tasks) != len(set(tasks)) or not set(tasks) <= {"ks", "si", "er"}:
-        parser.error("--task_type must contain unique tasks from ks, si, er")
+    if not tasks or len(tasks) != len(set(tasks)) or not set(tasks) <= DownstreamMultiTaskModelNCMTL.SUPPORTED_TASKS:
+        parser.error("--task_type must contain unique tasks from ks, si, er, ic")
 
     load_dotenv(os.path.join(_REPO_ROOT, ".env"))
     cfg = load_config(args.config)

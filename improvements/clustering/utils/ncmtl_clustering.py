@@ -30,8 +30,8 @@ def cluster_candidate_weights(
     previous_assignments: Optional[Iterable[int]] = None,
 ) -> list[int]:
     """Run CPU K-Means++ and return deterministic canonical assignments."""
-    if task_parameter_matrix.ndim != 2 or not 1 <= task_parameter_matrix.shape[0] <= 3:
-        raise ValueError("NCMTL expects a task parameter matrix with shape [T, P], 1 <= T <= 3")
+    if task_parameter_matrix.ndim != 2 or task_parameter_matrix.shape[0] < 1:
+        raise ValueError("NCMTL expects a task parameter matrix with shape [T, P], T >= 1")
     if not 1 <= int(num_clusters) <= task_parameter_matrix.shape[0]:
         raise ValueError("num_clusters must satisfy 1 <= K <= number of tasks")
 

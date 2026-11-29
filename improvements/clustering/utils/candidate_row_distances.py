@@ -33,8 +33,8 @@ class CandidateRowDistanceLogger:
 
     def __init__(self, results_dir: str, task_names: Sequence[str]):
         self.task_names = list(task_names)
-        if not 2 <= len(self.task_names) <= 3:
-            raise ValueError("Candidate row distances require two or three tasks")
+        if len(self.task_names) < 2 or len(set(self.task_names)) != len(self.task_names):
+            raise ValueError("Candidate row distances require at least two distinct tasks")
 
         self.summary_path = os.path.join(
             results_dir, "candidate_row_distance_summary.csv"

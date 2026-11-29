@@ -36,8 +36,8 @@ class RowTaskSharing:
         pair_full_share_max_relative_distance: float = 0.05,
         pair_independent_min_relative_distance: float = 0.20,
     ):
-        if not 2 <= len(task_names) <= 3 or len(set(task_names)) != len(task_names):
-            raise ValueError("Row task sharing requires two or three distinct tasks")
+        if len(task_names) < 2 or len(set(task_names)) != len(task_names):
+            raise ValueError("Row task sharing requires at least two distinct tasks")
         self.task_names = list(task_names)
         self.PAIRS = tuple(
             (f"{self.task_names[first]}_{self.task_names[second]}", first, second)

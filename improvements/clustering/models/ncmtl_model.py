@@ -11,7 +11,7 @@ from model.downstream_model import DownstreamMultiTaskModel, MultiClassifierOutp
 class DownstreamMultiTaskModelNCMTL(DownstreamMultiTaskModel):
     """Baseline downstream network with one clusterable layer per task."""
 
-    SUPPORTED_TASKS = {"ks", "si", "er"}
+    SUPPORTED_TASKS = {"ks", "si", "er", "ic"}
 
     def __init__(
         self,
@@ -26,7 +26,7 @@ class DownstreamMultiTaskModelNCMTL(DownstreamMultiTaskModel):
         tasks = task_type.split("_") if isinstance(task_type, str) else []
         if not tasks or len(tasks) != len(set(tasks)) or not set(tasks) <= self.SUPPORTED_TASKS:
             raise ValueError(
-                "NCMTL task_type must contain unique tasks from ks, si, er"
+                "NCMTL task_type must contain unique tasks from ks, si, er, ic"
             )
         super().__init__(*args, **kwargs)
 
