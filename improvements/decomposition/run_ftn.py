@@ -7,12 +7,14 @@ Usage:
 
 import argparse
 import csv
+import fcntl
 import json
 import logging
 import os
 import random
 import sys
 from datetime import datetime
+from itertools import combinations
 
 import numpy as np
 import torch
@@ -43,6 +45,13 @@ from utils.load_config import load_config
 from utils.parse_transformer_layers import parse_transformer_layers
 from utils.setup_device import set_device
 from utils.setup_logging import setup_logging
+
+TASK_LABELS = {"ks": "KS Accuracy", "si": "SID Accuracy", "er": "ER Accuracy", "ic": "IC Accuracy"}
+ALL_COMBINATIONS = tuple(
+    "_".join(tasks)
+    for size in range(1, len(DownstreamMultiTaskModelFTN.TASK_ORDER) + 1)
+    for tasks in combinations(DownstreamMultiTaskModelFTN.TASK_ORDER, size)
+)
 
 
 class _LiveMlflowTrainer(MultiTasksModelTrainerFTN):
@@ -154,14 +163,14 @@ def _parameter_counts(model: DownstreamMultiTaskModelFTN) -> dict[str, int]:
 
 
 def _task_type_from_args(args, parser):
-    aliases = {"KS": "ks", "SID": "si", "SI": "si", "ER": "er"}
+    aliases = {"KS": "ks", "SID": "si", "SI": "si", "ER": "er", "IC": "ic"}
     if args.tasks and args.task_type:
         parser.error("Use either --tasks or --task_type")
     if args.tasks:
         try:
             selected = {aliases[task.upper()] for task in args.tasks}
         except KeyError:
-            parser.error("--tasks accepts only KS SID ER")
+            parser.error("--tasks accepts only KS SID ER IC")
         if len(selected) != len(args.tasks):
             parser.error("Duplicate tasks are not allowed")
         return "_".join(task for task in DownstreamMultiTaskModelFTN.TASK_ORDER if task in selected)
@@ -170,34 +179,37 @@ def _task_type_from_args(args, parser):
     if not tasks or len(set(tasks)) != len(tasks) or tasks != [
         task for task in DownstreamMultiTaskModelFTN.TASK_ORDER if task in tasks
     ]:
-        parser.error("--task_type must be an ordered subset of ks_si_er")
+        parser.error("--task_type must be an ordered subset of ks_si_er_ic")
     return task_type
 
 
 def _write_summary(results_root, task_type, stats):
     path = os.path.join(results_root, "summary.csv")
-    columns = ["Combination", "KS Accuracy", "SID Accuracy", "ER Accuracy"]
-    combinations = ["ks", "si", "er", "ks_si", "ks_er", "si_er", "ks_si_er"]
-    rows = {}
-    if os.path.isfile(path):
-        with open(path, newline="") as handle:
-            rows = {row["Combination"]: row for row in csv.DictReader(handle)}
+    columns = ["Combination", *TASK_LABELS.values()]
     def empty_row(combination):
         active = combination.split("_")
         return {"Combination": combination, **{
             column: ("" if task in active else "N/A")
-            for task, column in (("ks", columns[1]), ("si", columns[2]), ("er", columns[3]))
+            for task, column in TASK_LABELS.items()
         }}
 
-    row = empty_row(task_type)
-    for index, task in enumerate(task_type.split("_")):
-        row[{"ks": "KS Accuracy", "si": "SID Accuracy", "er": "ER Accuracy"}[task]] = stats.accuracy_task[index]
-    rows[task_type] = row
-    with open(path, "w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=columns)
-        writer.writeheader()
-        for combination in combinations:
-            writer.writerow(rows.get(combination, empty_row(combination)))
+    # Separate runs may finish together on different GPUs. Serialize the
+    # read-modify-write so one run cannot discard another run's summary row.
+    with open(path + ".lock", "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        rows = {}
+        if os.path.isfile(path):
+            with open(path, newline="") as handle:
+                rows = {row["Combination"]: row for row in csv.DictReader(handle)}
+        row = empty_row(task_type)
+        for index, task in enumerate(task_type.split("_")):
+            row[TASK_LABELS[task]] = stats.accuracy_task[index]
+        rows[task_type] = row
+        with open(path, "w", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=columns)
+            writer.writeheader()
+            for combination in ALL_COMBINATIONS:
+                writer.writerow({**empty_row(combination), **rows.get(combination, {})})
 
 
 def _set_seed(seed: int) -> None:
@@ -218,7 +230,7 @@ def main() -> None:
         description="Train and evaluate FTN-inspired wavCSE decomposition"
     )
     parser.add_argument("--task_type", help="Legacy ordered task string, e.g. ks_er")
-    parser.add_argument("--tasks", nargs="+", help="Active tasks: KS SID ER")
+    parser.add_argument("--tasks", nargs="+", help="Active tasks: KS SID ER IC")
     parser.add_argument(
         "--config",
         default=os.path.join(_THIS_DIR, "configs", "ftn_config.yml"),
@@ -233,7 +245,10 @@ def main() -> None:
 
     load_dotenv(os.path.join(_REPO_ROOT, ".env"))
     cfg = load_config(_config_path(args.config))
-    setup_logging(log_level=cfg["log_level"])
+    setup_logging(
+        log_level=cfg["log_level"],
+        base_log_dir=os.path.join(_THIS_DIR, "logs"),
+    )
     seed = int(cfg.get("seed", 42))
     _set_seed(seed)
     logging.info("Experiment seed: %d", seed)
