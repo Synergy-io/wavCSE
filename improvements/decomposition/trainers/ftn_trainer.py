@@ -3,6 +3,7 @@
 import math
 import os
 import sys
+from itertools import combinations
 
 import torch
 import torch.nn.functional as F
@@ -63,8 +64,6 @@ class _TaskLossDispatcher(nn.Module):
 class MultiTasksModelTrainerFTN(MultiTasksModelTrainer):
     """Standard loop with training-only regularization and optional safeguards."""
 
-    GRADIENT_PAIRS = (("ks", "si"), ("ks", "er"), ("si", "er"))
-
     def train(self):
         super().train()
         # The shared checkpoint manager starts accuracy thresholds at zero.
@@ -89,6 +88,7 @@ class MultiTasksModelTrainerFTN(MultiTasksModelTrainer):
         if self.shared_gradient_every_n_batches < 1:
             raise ValueError("shared_gradient_every_n_batches must be >= 1")
         super().__init__(*args, **kwargs)
+        self.GRADIENT_PAIRS = tuple(combinations(self.task_array, 2))
         self.loss_fn = _TaskLossDispatcher(
             self.task_array, self.er_label_smoothing
         )

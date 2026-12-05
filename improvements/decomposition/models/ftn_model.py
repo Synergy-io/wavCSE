@@ -1,6 +1,7 @@
 import logging
 import os
 import sys
+from itertools import combinations
 from typing import Dict, Optional, Union
 
 import torch
@@ -69,7 +70,7 @@ class DownstreamMultiTaskModelFTN(DownstreamMultiTaskModel):
     exact reproduction of FTN.
     """
 
-    TASK_ORDER = ("ks", "si", "er")
+    TASK_ORDER = ("ks", "si", "er", "ic")
 
     def __init__(
         self,
@@ -87,7 +88,7 @@ class DownstreamMultiTaskModelFTN(DownstreamMultiTaskModel):
         if not tasks or len(set(tasks)) != len(tasks) or any(
             task not in self.TASK_ORDER for task in tasks
         ) or tasks != tuple(task for task in self.TASK_ORDER if task in tasks):
-            raise ValueError(f"Invalid FTN task_type '{task_type}'; use an ordered subset of ks_si_er")
+            raise ValueError(f"Invalid FTN task_type '{task_type}'; use an ordered subset of ks_si_er_ic")
 
         super().__init__(
             upstream_model_type=upstream_model_type,
@@ -206,9 +207,7 @@ class DownstreamMultiTaskModelFTN(DownstreamMultiTaskModel):
         with torch.no_grad():
             deltas = self.get_delta_weights()
             similarities = {}
-            for left, right in (("ks", "si"), ("ks", "er"), ("si", "er")):
-                if left not in deltas or right not in deltas:
-                    continue
+            for left, right in combinations(self.active_tasks, 2):
                 left_flat = deltas[left].reshape(-1)
                 right_flat = deltas[right].reshape(-1)
                 if left_flat.norm() == 0 or right_flat.norm() == 0:
