@@ -1,5 +1,6 @@
 # RAMUSA-inspired neural reduced-rank training for KS, speaker ID, and ER.
 log_level: INFO
+seed: 42
 
 device:
   type: cuda
@@ -35,14 +36,20 @@ model:
 ramusa:
   enabled: true
   lambda: 0.1
+  lambda_schedule:
+    enabled: false
+    type: linear_warmup
+    lambda_max: 0.1
+    warmup_epochs: 20
+    delay_epochs: 0
   tau: 1.0
   num_stages: 8
-  epochs_per_stage: 12
+  epochs_per_stage: 4
   
   # Adaptive tau configuration
   # Set enabled: true to use dynamic tau selection between stages
   adaptive_tau:
-    enabled: true
+    enabled: false
     
     # Minimum relative spectral gap to consider a meaningful separation
     min_spectral_gap: 0.30
@@ -75,7 +82,7 @@ ramusa:
       epochs: 1             # Number of epochs to train per candidate probe
 
 training:
-  num_epochs: 96
+  num_epochs: 32
   batch_size: 2048
   learning_rate: 0.0025
   label_smoothing: 0.1

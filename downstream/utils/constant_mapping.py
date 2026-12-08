@@ -90,6 +90,7 @@ class LabelKeywordMapping:
 class TaskKeywordMapping:
     ks = "Keyword Spotting"
     si = "Speaker Identification"
+    sid = "Speaker Identification"
     er = "Emotion Recognition"
     ic = "Intent Classification"
     
@@ -100,6 +101,7 @@ class TaskKeywordMapping:
 class TaskDatasetMapping:
     ks = "speechcommand"
     si = "voxceleb"
+    sid = "voxceleb"
     er = "iemocap"
     ic = "fluentspeechcommand"
 
