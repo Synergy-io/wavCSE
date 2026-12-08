@@ -1,0 +1,1 @@
+"""Selected downstream candidate model."""

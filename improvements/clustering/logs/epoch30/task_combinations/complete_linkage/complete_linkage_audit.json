@@ -1,0 +1,2341 @@
+{
+  "policy": "Same checkpoint tags compared; opt is validation-macro selected, best is validation-weighted selected. Single seed; no causal or significance claim.",
+  "verified_runs": 15,
+  "verified_checkpoints_per_method": 45,
+  "runs": {
+    "ks_si_er_ic": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/ks_si_er_ic_complete_linkage_gpu0_seed42_30ep_20261129T173306Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_er_ic/2026_11_29_17_33_23",
+      "test": {
+        "best": {
+          "tasks": {
+            "ks": {
+              "loss": 0.163493,
+              "accuracy": 0.986394,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.566752,
+              "accuracy": 0.951279,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.719897,
+              "accuracy": 0.710669,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.206933,
+              "accuracy": 0.987081,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.963771,
+          "macro_accuracy": 0.90885575,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_er_ic/2026_11_29_17_33_23/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ks": {
+              "loss": 0.161525,
+              "accuracy": 0.984053,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.517436,
+              "accuracy": 0.96049,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.710093,
+              "accuracy": 0.708861,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.177585,
+              "accuracy": 0.989718,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.967322,
+          "macro_accuracy": 0.9107805,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_er_ic/2026_11_29_17_33_23/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ks": {
+              "loss": 0.146058,
+              "accuracy": 0.983614,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.527303,
+              "accuracy": 0.955278,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.951025,
+              "accuracy": 0.654611,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.190452,
+              "accuracy": 0.986291,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.962742,
+          "macro_accuracy": 0.8949485,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_er_ic/2026_11_29_17_33_23/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ks_si_er_ic",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "ks",
+            "si",
+            "er",
+            "ic"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 8000,
+          "cluster_size_counts": {
+            "2": 814,
+            "4": 963,
+            "3": 584,
+            "1": 768
+          },
+          "clusters_per_row_distribution": {
+            "2": 945,
+            "1": 963,
+            "3": 92
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 96,
+            "partially_shared": 7136,
+            "independent": 768
+          },
+          "rows_with_any_sharing": 2000,
+          "rows_without_sharing": 0,
+          "pair_co_membership_counts": {
+            "ks_si": 1379,
+            "ks_er": 1486,
+            "ks_ic": 1404,
+            "si_er": 1373,
+            "si_ic": 1304,
+            "er_ic": 1398
+          },
+          "shared_pair_co_membership_counts": {
+            "ks_si": 1379,
+            "ks_er": 1486,
+            "ks_ic": 1404,
+            "si_er": 1373,
+            "si_ic": 1304,
+            "er_ic": 1398
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.27549585574120283,
+            "median": 0.2315370738506317,
+            "std": 0.23420967660632427,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 0.938,
+          "mean_absolute_beta_change": 0.036951184466481206,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "complete_partition",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{ks,si,er,ic}": 963,
+          "{ks,er,ic} + {si}": 187,
+          "{ks,si,er} + {ic}": 183,
+          "{ks,er} + {si,ic}": 122,
+          "{ks,si} + {er,ic}": 120,
+          "{ks,ic} + {si,er}": 119,
+          "{ks,si,ic} + {er}": 109,
+          "{ks} + {si,er,ic}": 105,
+          "{ks,er} + {si} + {ic}": 31,
+          "{ks,ic} + {si} + {er}": 26,
+          "{ks} + {si} + {er,ic}": 23,
+          "{ks} + {si,ic} + {er}": 5,
+          "{ks,si} + {er} + {ic}": 4,
+          "{ks} + {si,er} + {ic}": 3
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 2313,
+          "independent": 768,
+          "fully_shared": 48
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{ks,si} + {er,ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.42711228132247925, \"beta\": 0.36443859338760376, \"decision\": \"partially_shared\"}, {\"tasks\": [\"er\", \"ic\"], \"diameter\": 0.4293206036090851, \"beta\": 0.3533969819545746, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.42711228132247925,
+            "distance_ks_er": 0.44139564037323,
+            "distance_ks_ic": 0.5031176209449768,
+            "distance_si_er": 0.4616439938545227,
+            "distance_si_ic": 0.4399765431880951,
+            "distance_er_ic": 0.4293206036090851
+          },
+          {
+            "row": 1,
+            "grouping": "{ks,si,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\", \"er\", \"ic\"], \"diameter\": 0.4547939598560333, \"beta\": 0.22603020071983337, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.40999144315719604,
+            "distance_ks_er": 0.3108389675617218,
+            "distance_ks_ic": 0.3021450638771057,
+            "distance_si_er": 0.42499375343322754,
+            "distance_si_ic": 0.4547939598560333,
+            "distance_er_ic": 0.30637139081954956
+          },
+          {
+            "row": 2,
+            "grouping": "{ks,er,ic} + {si}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"er\", \"ic\"], \"diameter\": 0.44321107864379883, \"beta\": 0.28394460678100586, \"decision\": \"partially_shared\"}, {\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_si": 0.4514935612678528,
+            "distance_ks_er": 0.44321107864379883,
+            "distance_ks_ic": 0.331026166677475,
+            "distance_si_er": 0.5349552035331726,
+            "distance_si_ic": 0.48717087507247925,
+            "distance_er_ic": 0.4254605174064636
+          },
+          {
+            "row": 3,
+            "grouping": "{ks,si} + {er,ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.4223421514034271, \"beta\": 0.3882892429828644, \"decision\": \"partially_shared\"}, {\"tasks\": [\"er\", \"ic\"], \"diameter\": 0.3791157007217407, \"beta\": 0.6044214963912964, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.4223421514034271,
+            "distance_ks_er": 0.4033231735229492,
+            "distance_ks_ic": 0.5381221771240234,
+            "distance_si_er": 0.4043425917625427,
+            "distance_si_ic": 0.490368515253067,
+            "distance_er_ic": 0.3791157007217407
+          },
+          {
+            "row": 4,
+            "grouping": "{ks,si,er} + {ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"si\", \"er\"], \"diameter\": 0.41210034489631653, \"beta\": 0.43949827551841736, \"decision\": \"partially_shared\"}, {\"tasks\": [\"ic\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_si": 0.40457403659820557,
+            "distance_ks_er": 0.41210034489631653,
+            "distance_ks_ic": 0.5581334829330444,
+            "distance_si_er": 0.3337777256965637,
+            "distance_si_ic": 0.4084243178367615,
+            "distance_er_ic": 0.42113450169563293
+          },
+          {
+            "row": 5,
+            "grouping": "{ks,si,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\", \"er\", \"ic\"], \"diameter\": 0.44533535838127136, \"beta\": 0.2733232080936432, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.4252857565879822,
+            "distance_ks_er": 0.43416106700897217,
+            "distance_ks_ic": 0.41860973834991455,
+            "distance_si_er": 0.39274662733078003,
+            "distance_si_ic": 0.4332050383090973,
+            "distance_er_ic": 0.44533535838127136
+          }
+        ]
+      }
+    },
+    "ks_si_er": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/ks_si_er_complete_linkage_gpu0_seed42_30ep_20261129T184136Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_er/2026_11_29_18_41_45",
+      "test": {
+        "best": {
+          "tasks": {
+            "ks": {
+              "loss": 0.153353,
+              "accuracy": 0.986101,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.490834,
+              "accuracy": 0.978427,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.608245,
+              "accuracy": 0.76311,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.974167,
+          "macro_accuracy": 0.9092126666666667,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_er/2026_11_29_18_41_45/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ks": {
+              "loss": 0.153353,
+              "accuracy": 0.986101,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.490834,
+              "accuracy": 0.978427,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.608245,
+              "accuracy": 0.76311,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.974167,
+          "macro_accuracy": 0.9092126666666667,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_er/2026_11_29_18_41_45/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ks": {
+              "loss": 0.155893,
+              "accuracy": 0.985369,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.500378,
+              "accuracy": 0.975518,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.660525,
+              "accuracy": 0.745027,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.971673,
+          "macro_accuracy": 0.9019713333333333,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_er/2026_11_29_18_41_45/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ks_si_er",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "ks",
+            "si",
+            "er"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 6000,
+          "cluster_size_counts": {
+            "3": 1468,
+            "2": 518,
+            "1": 560
+          },
+          "clusters_per_row_distribution": {
+            "1": 1468,
+            "2": 518,
+            "3": 14
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 18,
+            "partially_shared": 5422,
+            "independent": 560
+          },
+          "rows_with_any_sharing": 1986,
+          "rows_without_sharing": 14,
+          "pair_co_membership_counts": {
+            "ks_si": 1560,
+            "ks_er": 1795,
+            "si_er": 1567
+          },
+          "shared_pair_co_membership_counts": {
+            "ks_si": 1560,
+            "ks_er": 1795,
+            "si_er": 1567
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.30426253778735796,
+            "median": 0.28747662901878357,
+            "std": 0.22232363722384865,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 0.959,
+          "mean_absolute_beta_change": 0.03504569228490194,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "complete_partition",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{ks,si,er}": 1468,
+          "{ks,er} + {si}": 327,
+          "{ks} + {si,er}": 99,
+          "{ks,si} + {er}": 92,
+          "{ks} + {si} + {er}": 14
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 1977,
+          "independent": 560,
+          "fully_shared": 9
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{ks,si,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\", \"er\"], \"diameter\": 0.48489001393318176, \"beta\": 0.07554993033409119, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.395444393157959,
+            "distance_ks_er": 0.34899333119392395,
+            "distance_si_er": 0.48489001393318176
+          },
+          {
+            "row": 1,
+            "grouping": "{ks,er} + {si}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.3638402223587036, \"beta\": 0.6807988882064819, \"decision\": \"partially_shared\"}, {\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_si": 0.5240158438682556,
+            "distance_ks_er": 0.3638402223587036,
+            "distance_si_er": 0.5779990553855896
+          },
+          {
+            "row": 2,
+            "grouping": "{ks,er} + {si}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.41881707310676575, \"beta\": 0.40591463446617126, \"decision\": \"partially_shared\"}, {\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_si": 0.5684775114059448,
+            "distance_ks_er": 0.41881707310676575,
+            "distance_si_er": 0.5547747611999512
+          },
+          {
+            "row": 3,
+            "grouping": "{ks,si,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\", \"er\"], \"diameter\": 0.45697319507598877, \"beta\": 0.21513402462005615, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.45697319507598877,
+            "distance_ks_er": 0.43735072016716003,
+            "distance_si_er": 0.3977453112602234
+          },
+          {
+            "row": 4,
+            "grouping": "{ks} + {si,er}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}, {\"tasks\": [\"si\", \"er\"], \"diameter\": 0.469067245721817, \"beta\": 0.15466377139091492, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.5360317230224609,
+            "distance_ks_er": 0.5456361174583435,
+            "distance_si_er": 0.469067245721817
+          },
+          {
+            "row": 5,
+            "grouping": "{ks,si} + {er}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.39004868268966675, \"beta\": 0.5497565865516663, \"decision\": \"partially_shared\"}, {\"tasks\": [\"er\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_si": 0.39004868268966675,
+            "distance_ks_er": 0.5117793679237366,
+            "distance_si_er": 0.5194683074951172
+          }
+        ]
+      }
+    },
+    "ks_si_ic": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/ks_si_ic_complete_linkage_gpu0_seed42_30ep_20261129T194003Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_ic/2026_11_29_19_40_19",
+      "test": {
+        "best": {
+          "tasks": {
+            "ks": {
+              "loss": 0.145906,
+              "accuracy": 0.98654,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.492051,
+              "accuracy": 0.973215,
+              "samples": 8251
+            },
+            "ic": {
+              "loss": 0.188881,
+              "accuracy": 0.993409,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.982097,
+          "macro_accuracy": 0.984388,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_ic/2026_11_29_19_40_19/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ks": {
+              "loss": 0.14929,
+              "accuracy": 0.984784,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.488223,
+              "accuracy": 0.975761,
+              "samples": 8251
+            },
+            "ic": {
+              "loss": 0.168055,
+              "accuracy": 0.987345,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.981355,
+          "macro_accuracy": 0.98263,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_ic/2026_11_29_19_40_19/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ks": {
+              "loss": 0.144131,
+              "accuracy": 0.986979,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.482791,
+              "accuracy": 0.973579,
+              "samples": 8251
+            },
+            "ic": {
+              "loss": 0.211809,
+              "accuracy": 0.983918,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.980507,
+          "macro_accuracy": 0.981492,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si_ic/2026_11_29_19_40_19/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ks_si_ic",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "ks",
+            "si",
+            "ic"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 6000,
+          "cluster_size_counts": {
+            "3": 1278,
+            "1": 778,
+            "2": 694
+          },
+          "clusters_per_row_distribution": {
+            "1": 1278,
+            "3": 28,
+            "2": 694
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 119,
+            "partially_shared": 5103,
+            "independent": 778
+          },
+          "rows_with_any_sharing": 1972,
+          "rows_without_sharing": 28,
+          "pair_co_membership_counts": {
+            "ks_si": 1507,
+            "ks_ic": 1573,
+            "si_ic": 1448
+          },
+          "shared_pair_co_membership_counts": {
+            "ks_si": 1507,
+            "ks_ic": 1573,
+            "si_ic": 1448
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.29751624816656114,
+            "median": 0.25623515248298645,
+            "std": 0.2492745380560773,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 0.9625,
+          "mean_absolute_beta_change": 0.03384941413005193,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "complete_partition",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{ks,si,ic}": 1278,
+          "{ks,ic} + {si}": 295,
+          "{ks,si} + {ic}": 229,
+          "{ks} + {si,ic}": 170,
+          "{ks} + {si} + {ic}": 28
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 1913,
+          "independent": 778,
+          "fully_shared": 59
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{ks,si,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\", \"ic\"], \"diameter\": 0.39313510060310364, \"beta\": 0.5343244969844818, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.34873753786087036,
+            "distance_ks_ic": 0.2875484526157379,
+            "distance_si_ic": 0.39313510060310364
+          },
+          {
+            "row": 1,
+            "grouping": "{ks} + {si} + {ic}",
+            "cluster_count": 3,
+            "groups": "[{\"tasks\": [\"ks\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}, {\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}, {\"tasks\": [\"ic\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_si": 0.571251630783081,
+            "distance_ks_ic": 0.5096757411956787,
+            "distance_si_ic": 0.5463058948516846
+          },
+          {
+            "row": 2,
+            "grouping": "{ks} + {si,ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}, {\"tasks\": [\"si\", \"ic\"], \"diameter\": 0.37764737010002136, \"beta\": 0.6117631494998932, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.5285308957099915,
+            "distance_ks_ic": 0.4340549409389496,
+            "distance_si_ic": 0.37764737010002136
+          },
+          {
+            "row": 3,
+            "grouping": "{ks,ic} + {si}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"ic\"], \"diameter\": 0.4030083119869232, \"beta\": 0.4849584400653839, \"decision\": \"partially_shared\"}, {\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_si": 0.45375949144363403,
+            "distance_ks_ic": 0.4030083119869232,
+            "distance_si_ic": 0.5140392780303955
+          },
+          {
+            "row": 4,
+            "grouping": "{ks,si,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\", \"ic\"], \"diameter\": 0.4281853139400482, \"beta\": 0.3590734302997589, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.4281853139400482,
+            "distance_ks_ic": 0.4006597101688385,
+            "distance_si_ic": 0.37976643443107605
+          },
+          {
+            "row": 5,
+            "grouping": "{ks,ic} + {si}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"ic\"], \"diameter\": 0.24917654693126678, \"beta\": 1.0, \"decision\": \"fully_shared\"}, {\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_si": 0.47880643606185913,
+            "distance_ks_ic": 0.24917654693126678,
+            "distance_si_ic": 0.5154111981391907
+          }
+        ]
+      }
+    },
+    "ks_er_ic": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/ks_er_ic_complete_linkage_gpu0_seed42_30ep_20261129T204124Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_er_ic/2026_11_29_20_41_38",
+      "test": {
+        "best": {
+          "tasks": {
+            "ks": {
+              "loss": 0.162568,
+              "accuracy": 0.985955,
+              "samples": 6835
+            },
+            "er": {
+              "loss": 0.595982,
+              "accuracy": 0.790235,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.216001,
+              "accuracy": 0.987609,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.976836,
+          "macro_accuracy": 0.9212663333333333,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_er_ic/2026_11_29_20_41_38/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ks": {
+              "loss": 0.16195,
+              "accuracy": 0.986832,
+              "samples": 6835
+            },
+            "er": {
+              "loss": 0.620186,
+              "accuracy": 0.772152,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.195486,
+              "accuracy": 0.993145,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.978356,
+          "macro_accuracy": 0.9173763333333333,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_er_ic/2026_11_29_20_41_38/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ks": {
+              "loss": 0.16195,
+              "accuracy": 0.986832,
+              "samples": 6835
+            },
+            "er": {
+              "loss": 0.620186,
+              "accuracy": 0.772152,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.195486,
+              "accuracy": 0.993145,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.978356,
+          "macro_accuracy": 0.9173763333333333,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_er_ic/2026_11_29_20_41_38/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ks_er_ic",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "ks",
+            "er",
+            "ic"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 6000,
+          "cluster_size_counts": {
+            "3": 1709,
+            "2": 291,
+            "1": 291
+          },
+          "clusters_per_row_distribution": {
+            "1": 1709,
+            "2": 291
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 41,
+            "partially_shared": 5668,
+            "independent": 291
+          },
+          "rows_with_any_sharing": 2000,
+          "rows_without_sharing": 0,
+          "pair_co_membership_counts": {
+            "ks_er": 1825,
+            "ks_ic": 1789,
+            "er_ic": 1804
+          },
+          "shared_pair_co_membership_counts": {
+            "ks_er": 1825,
+            "ks_ic": 1789,
+            "er_ic": 1804
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.37816860155264537,
+            "median": 0.36201968789100647,
+            "std": 0.23732681478194995,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 0.9885,
+          "mean_absolute_beta_change": 0.014398451219002406,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "complete_partition",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{ks,er,ic}": 1709,
+          "{ks,er} + {ic}": 116,
+          "{ks} + {er,ic}": 95,
+          "{ks,ic} + {er}": 80
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 1981,
+          "independent": 291,
+          "fully_shared": 19
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{ks,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\", \"ic\"], \"diameter\": 0.4557359516620636, \"beta\": 0.221320241689682, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.35001611709594727,
+            "distance_ks_ic": 0.4021379351615906,
+            "distance_er_ic": 0.4557359516620636
+          },
+          {
+            "row": 1,
+            "grouping": "{ks,er} + {ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.4376950263977051, \"beta\": 0.3115248680114746, \"decision\": \"partially_shared\"}, {\"tasks\": [\"ic\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_er": 0.4376950263977051,
+            "distance_ks_ic": 0.5260718464851379,
+            "distance_er_ic": 0.5181193947792053
+          },
+          {
+            "row": 2,
+            "grouping": "{ks,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\", \"ic\"], \"diameter\": 0.4765157103538513, \"beta\": 0.11742144823074341, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.41091442108154297,
+            "distance_ks_ic": 0.4765157103538513,
+            "distance_er_ic": 0.38642725348472595
+          },
+          {
+            "row": 3,
+            "grouping": "{ks,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\", \"ic\"], \"diameter\": 0.41151726245880127, \"beta\": 0.44241368770599365, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.41151726245880127,
+            "distance_ks_ic": 0.39390039443969727,
+            "distance_er_ic": 0.39319977164268494
+          },
+          {
+            "row": 4,
+            "grouping": "{ks,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\", \"ic\"], \"diameter\": 0.4252915680408478, \"beta\": 0.3735421597957611, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.42118263244628906,
+            "distance_ks_ic": 0.4252915680408478,
+            "distance_er_ic": 0.3863317370414734
+          },
+          {
+            "row": 5,
+            "grouping": "{ks,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\", \"ic\"], \"diameter\": 0.3789023458957672, \"beta\": 0.6054882705211639, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.3789023458957672,
+            "distance_ks_ic": 0.3357345759868622,
+            "distance_er_ic": 0.345779150724411
+          }
+        ]
+      }
+    },
+    "si_er_ic": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/si_er_ic_complete_linkage_gpu0_seed42_30ep_20261129T210749Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_er_ic/2026_11_29_21_08_04",
+      "test": {
+        "best": {
+          "tasks": {
+            "si": {
+              "loss": 0.513681,
+              "accuracy": 0.967398,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.568256,
+              "accuracy": 0.775769,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.219313,
+              "accuracy": 0.986027,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.964595,
+          "macro_accuracy": 0.9097313333333333,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_er_ic/2026_11_29_21_08_04/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "si": {
+              "loss": 0.480178,
+              "accuracy": 0.96352,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.657762,
+              "accuracy": 0.745027,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.190785,
+              "accuracy": 0.993673,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.963007,
+          "macro_accuracy": 0.90074,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_er_ic/2026_11_29_21_08_04/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "si": {
+              "loss": 0.480178,
+              "accuracy": 0.96352,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.657762,
+              "accuracy": 0.745027,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.190785,
+              "accuracy": 0.993673,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.963007,
+          "macro_accuracy": 0.90074,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_er_ic/2026_11_29_21_08_04/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "si_er_ic",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "si",
+            "er",
+            "ic"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 6000,
+          "cluster_size_counts": {
+            "3": 1464,
+            "2": 524,
+            "1": 560
+          },
+          "clusters_per_row_distribution": {
+            "1": 1464,
+            "2": 524,
+            "3": 12
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 10,
+            "partially_shared": 5430,
+            "independent": 560
+          },
+          "rows_with_any_sharing": 1988,
+          "rows_without_sharing": 12,
+          "pair_co_membership_counts": {
+            "si_er": 1607,
+            "si_ic": 1536,
+            "er_ic": 1773
+          },
+          "shared_pair_co_membership_counts": {
+            "si_er": 1607,
+            "si_ic": 1536,
+            "er_ic": 1773
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.2607929244140784,
+            "median": 0.23727461695671082,
+            "std": 0.19587265533565548,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 0.968,
+          "mean_absolute_beta_change": 0.03023667491475741,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "complete_partition",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{si,er,ic}": 1464,
+          "{si} + {er,ic}": 309,
+          "{si,er} + {ic}": 143,
+          "{si,ic} + {er}": 72,
+          "{si} + {er} + {ic}": 12
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 1983,
+          "independent": 560,
+          "fully_shared": 5
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{si,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\", \"ic\"], \"diameter\": 0.4730361998081207, \"beta\": 0.13481900095939636, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.4730361998081207,
+            "distance_si_ic": 0.4419291615486145,
+            "distance_er_ic": 0.3798593282699585
+          },
+          {
+            "row": 1,
+            "grouping": "{si,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\", \"ic\"], \"diameter\": 0.47646236419677734, \"beta\": 0.11768817901611328, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.47646236419677734,
+            "distance_si_ic": 0.47480058670043945,
+            "distance_er_ic": 0.29375380277633667
+          },
+          {
+            "row": 2,
+            "grouping": "{si,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\", \"ic\"], \"diameter\": 0.44225069880485535, \"beta\": 0.28874650597572327, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.44099852442741394,
+            "distance_si_ic": 0.44225069880485535,
+            "distance_er_ic": 0.3979658782482147
+          },
+          {
+            "row": 3,
+            "grouping": "{si,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\", \"ic\"], \"diameter\": 0.4696333110332489, \"beta\": 0.1518334448337555, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.4656542241573334,
+            "distance_si_ic": 0.4696333110332489,
+            "distance_er_ic": 0.30889657139778137
+          },
+          {
+            "row": 4,
+            "grouping": "{si,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\", \"ic\"], \"diameter\": 0.4512520730495453, \"beta\": 0.24373963475227356, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.3894919157028198,
+            "distance_si_ic": 0.4512520730495453,
+            "distance_er_ic": 0.4022683799266815
+          },
+          {
+            "row": 5,
+            "grouping": "{si,er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\", \"ic\"], \"diameter\": 0.44948089122772217, \"beta\": 0.25259554386138916, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.44948089122772217,
+            "distance_si_ic": 0.4300353527069092,
+            "distance_er_ic": 0.41129252314567566
+          }
+        ]
+      }
+    },
+    "ks": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/ks_complete_linkage_gpu0_seed42_30ep_20261129T215538Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks/2026_11_29_21_55_51",
+      "test": {
+        "best": {
+          "tasks": {
+            "ks": {
+              "loss": 0.151983,
+              "accuracy": 0.984199,
+              "samples": 6835
+            }
+          },
+          "accuracy_all": 0.984199,
+          "macro_accuracy": 0.984199,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks/2026_11_29_21_55_51/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ks": {
+              "loss": 0.151983,
+              "accuracy": 0.984199,
+              "samples": 6835
+            }
+          },
+          "accuracy_all": 0.984199,
+          "macro_accuracy": 0.984199,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks/2026_11_29_21_55_51/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ks": {
+              "loss": 0.150991,
+              "accuracy": 0.984199,
+              "samples": 6835
+            }
+          },
+          "accuracy_all": 0.984199,
+          "macro_accuracy": 0.984199,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks/2026_11_29_21_55_51/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ks",
+          "sharing_granularity": "row",
+          "strategy": "no_pair_single_task",
+          "frozen": false,
+          "row_pair_counts": {},
+          "shared_row_pair_counts": {},
+          "independent_rows": 2000
+        },
+        "verified": true
+      }
+    },
+    "si": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/si_complete_linkage_gpu0_seed42_30ep_20261129T221133Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si/2026_11_29_22_11_43",
+      "test": {
+        "best": {
+          "tasks": {
+            "si": {
+              "loss": 0.458664,
+              "accuracy": 0.98073,
+              "samples": 8251
+            }
+          },
+          "accuracy_all": 0.98073,
+          "macro_accuracy": 0.98073,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si/2026_11_29_22_11_43/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "si": {
+              "loss": 0.458664,
+              "accuracy": 0.98073,
+              "samples": 8251
+            }
+          },
+          "accuracy_all": 0.98073,
+          "macro_accuracy": 0.98073,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si/2026_11_29_22_11_43/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "si": {
+              "loss": 0.458664,
+              "accuracy": 0.98073,
+              "samples": 8251
+            }
+          },
+          "accuracy_all": 0.98073,
+          "macro_accuracy": 0.98073,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si/2026_11_29_22_11_43/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "si",
+          "sharing_granularity": "row",
+          "strategy": "no_pair_single_task",
+          "frozen": false,
+          "row_pair_counts": {},
+          "shared_row_pair_counts": {},
+          "independent_rows": 2000
+        },
+        "verified": true
+      }
+    },
+    "er": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/er_complete_linkage_gpu0_seed42_30ep_20261129T224834Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/er/2026_11_29_22_48_47",
+      "test": {
+        "best": {
+          "tasks": {
+            "er": {
+              "loss": 0.826169,
+              "accuracy": 0.692586,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.692586,
+          "macro_accuracy": 0.692586,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/er/2026_11_29_22_48_47/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "er": {
+              "loss": 0.826169,
+              "accuracy": 0.692586,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.692586,
+          "macro_accuracy": 0.692586,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/er/2026_11_29_22_48_47/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "er": {
+              "loss": 0.759979,
+              "accuracy": 0.696203,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.696203,
+          "macro_accuracy": 0.696203,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/er/2026_11_29_22_48_47/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "er",
+          "sharing_granularity": "row",
+          "strategy": "no_pair_single_task",
+          "frozen": false,
+          "row_pair_counts": {},
+          "shared_row_pair_counts": {},
+          "independent_rows": 2000
+        },
+        "verified": true
+      }
+    },
+    "ic": {
+      "gpu": 0,
+      "log": "improvements/clustering/logs/ic_complete_linkage_gpu0_seed42_30ep_20261129T225147Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ic/2026_11_29_22_51_59",
+      "test": {
+        "best": {
+          "tasks": {
+            "ic": {
+              "loss": 0.276771,
+              "accuracy": 0.979699,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.979699,
+          "macro_accuracy": 0.979699,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ic/2026_11_29_22_51_59/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ic": {
+              "loss": 0.276771,
+              "accuracy": 0.979699,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.979699,
+          "macro_accuracy": 0.979699,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ic/2026_11_29_22_51_59/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ic": {
+              "loss": 0.260132,
+              "accuracy": 0.983127,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.983127,
+          "macro_accuracy": 0.983127,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ic/2026_11_29_22_51_59/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ic",
+          "sharing_granularity": "row",
+          "strategy": "no_pair_single_task",
+          "frozen": false,
+          "row_pair_counts": {},
+          "shared_row_pair_counts": {},
+          "independent_rows": 2000
+        },
+        "verified": true
+      }
+    },
+    "ks_si": {
+      "gpu": 1,
+      "log": "improvements/clustering/logs/ks_si_complete_linkage_gpu1_seed42_30ep_20261129T173320Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si/2026_11_29_17_33_36",
+      "test": {
+        "best": {
+          "tasks": {
+            "ks": {
+              "loss": 0.167263,
+              "accuracy": 0.987125,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.450921,
+              "accuracy": 0.979275,
+              "samples": 8251
+            }
+          },
+          "accuracy_all": 0.982832,
+          "macro_accuracy": 0.9832000000000001,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si/2026_11_29_17_33_36/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ks": {
+              "loss": 0.167263,
+              "accuracy": 0.987125,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.450921,
+              "accuracy": 0.979275,
+              "samples": 8251
+            }
+          },
+          "accuracy_all": 0.982832,
+          "macro_accuracy": 0.9832000000000001,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si/2026_11_29_17_33_36/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ks": {
+              "loss": 0.167263,
+              "accuracy": 0.987125,
+              "samples": 6835
+            },
+            "si": {
+              "loss": 0.450921,
+              "accuracy": 0.979275,
+              "samples": 8251
+            }
+          },
+          "accuracy_all": 0.982832,
+          "macro_accuracy": 0.9832000000000001,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_si/2026_11_29_17_33_36/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ks_si",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "ks",
+            "si"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 4000,
+          "cluster_size_counts": {
+            "2": 1650,
+            "1": 700
+          },
+          "clusters_per_row_distribution": {
+            "1": 1650,
+            "2": 350
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 22,
+            "partially_shared": 3278,
+            "independent": 700
+          },
+          "rows_with_any_sharing": 1650,
+          "rows_without_sharing": 350,
+          "pair_co_membership_counts": {
+            "ks_si": 1650
+          },
+          "shared_pair_co_membership_counts": {
+            "ks_si": 1650
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.31941642160713674,
+            "median": 0.2896307408809662,
+            "std": 0.2577257673510171,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 1.0,
+          "mean_absolute_beta_change": 0.025417100831866265,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "sole_pair_identity",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{ks,si}": 1650,
+          "{ks} + {si}": 350
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 1639,
+          "independent": 700,
+          "fully_shared": 11
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{ks,si}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.3978598415851593, \"beta\": 0.5107007920742035, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.3978598415851593
+          },
+          {
+            "row": 1,
+            "grouping": "{ks,si}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.41608360409736633, \"beta\": 0.41958197951316833, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.41608360409736633
+          },
+          {
+            "row": 2,
+            "grouping": "{ks,si}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.35444366931915283, \"beta\": 0.7277816534042358, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.35444366931915283
+          },
+          {
+            "row": 3,
+            "grouping": "{ks,si}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.46194446086883545, \"beta\": 0.19027769565582275, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.46194446086883545
+          },
+          {
+            "row": 4,
+            "grouping": "{ks,si}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.461185097694397, \"beta\": 0.19407451152801514, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.461185097694397
+          },
+          {
+            "row": 5,
+            "grouping": "{ks,si}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"si\"], \"diameter\": 0.4807780981063843, \"beta\": 0.09610950946807861, \"decision\": \"partially_shared\"}]",
+            "distance_ks_si": 0.4807780981063843
+          }
+        ]
+      }
+    },
+    "ks_er": {
+      "gpu": 1,
+      "log": "improvements/clustering/logs/ks_er_complete_linkage_gpu1_seed42_30ep_20261129T182917Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_er/2026_11_29_18_29_30",
+      "test": {
+        "best": {
+          "tasks": {
+            "ks": {
+              "loss": 0.167953,
+              "accuracy": 0.986247,
+              "samples": 6835
+            },
+            "er": {
+              "loss": 0.634629,
+              "accuracy": 0.78481,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.971169,
+          "macro_accuracy": 0.8855284999999999,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_er/2026_11_29_18_29_30/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ks": {
+              "loss": 0.146861,
+              "accuracy": 0.986247,
+              "samples": 6835
+            },
+            "er": {
+              "loss": 0.601453,
+              "accuracy": 0.777577,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.970628,
+          "macro_accuracy": 0.881912,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_er/2026_11_29_18_29_30/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ks": {
+              "loss": 0.145533,
+              "accuracy": 0.984199,
+              "samples": 6835
+            },
+            "er": {
+              "loss": 0.589704,
+              "accuracy": 0.78481,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.969274,
+          "macro_accuracy": 0.8845045,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_er/2026_11_29_18_29_30/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ks_er",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "ks",
+            "er"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 4000,
+          "cluster_size_counts": {
+            "2": 1825,
+            "1": 350
+          },
+          "clusters_per_row_distribution": {
+            "1": 1825,
+            "2": 175
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 966,
+            "partially_shared": 2684,
+            "independent": 350
+          },
+          "rows_with_any_sharing": 1825,
+          "rows_without_sharing": 175,
+          "pair_co_membership_counts": {
+            "ks_er": 1825
+          },
+          "shared_pair_co_membership_counts": {
+            "ks_er": 1825
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.596289074882865,
+            "median": 0.6263247132301331,
+            "std": 0.34977810193860337,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 1.0,
+          "mean_absolute_beta_change": 0.00430782350897789,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "sole_pair_identity",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{ks,er}": 1825,
+          "{ks} + {er}": 175
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 1342,
+          "fully_shared": 483,
+          "independent": 350
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{ks,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.41478604078292847, \"beta\": 0.42606979608535767, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.41478604078292847
+          },
+          {
+            "row": 1,
+            "grouping": "{ks,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.424479603767395, \"beta\": 0.3776019811630249, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.424479603767395
+          },
+          {
+            "row": 2,
+            "grouping": "{ks,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.28224679827690125, \"beta\": 1.0, \"decision\": \"fully_shared\"}]",
+            "distance_ks_er": 0.28224679827690125
+          },
+          {
+            "row": 3,
+            "grouping": "{ks,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.3448142111301422, \"beta\": 0.7759289443492889, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.3448142111301422
+          },
+          {
+            "row": 4,
+            "grouping": "{ks,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.3534858822822571, \"beta\": 0.7325705885887146, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.3534858822822571
+          },
+          {
+            "row": 5,
+            "grouping": "{ks,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"er\"], \"diameter\": 0.3475126326084137, \"beta\": 0.7624368369579315, \"decision\": \"partially_shared\"}]",
+            "distance_ks_er": 0.3475126326084137
+          }
+        ]
+      }
+    },
+    "ks_ic": {
+      "gpu": 1,
+      "log": "improvements/clustering/logs/ks_ic_complete_linkage_gpu1_seed42_30ep_20261129T184938Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_ic/2026_11_29_18_49_49",
+      "test": {
+        "best": {
+          "tasks": {
+            "ks": {
+              "loss": 0.153555,
+              "accuracy": 0.987125,
+              "samples": 6835
+            },
+            "ic": {
+              "loss": 0.19036,
+              "accuracy": 0.989191,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.987862,
+          "macro_accuracy": 0.9881580000000001,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_ic/2026_11_29_18_49_49/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "ks": {
+              "loss": 0.153555,
+              "accuracy": 0.987125,
+              "samples": 6835
+            },
+            "ic": {
+              "loss": 0.19036,
+              "accuracy": 0.989191,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.987862,
+          "macro_accuracy": 0.9881580000000001,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_ic/2026_11_29_18_49_49/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "ks": {
+              "loss": 0.153555,
+              "accuracy": 0.987125,
+              "samples": 6835
+            },
+            "ic": {
+              "loss": 0.19036,
+              "accuracy": 0.989191,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.987862,
+          "macro_accuracy": 0.9881580000000001,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/ks_ic/2026_11_29_18_49_49/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "ks_ic",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "ks",
+            "ic"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 4000,
+          "cluster_size_counts": {
+            "2": 1711,
+            "1": 578
+          },
+          "clusters_per_row_distribution": {
+            "1": 1711,
+            "2": 289
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 460,
+            "partially_shared": 2962,
+            "independent": 578
+          },
+          "rows_with_any_sharing": 1711,
+          "rows_without_sharing": 289,
+          "pair_co_membership_counts": {
+            "ks_ic": 1711
+          },
+          "shared_pair_co_membership_counts": {
+            "ks_ic": 1711
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.49714928343892095,
+            "median": 0.5139486491680145,
+            "std": 0.34438351005722,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 1.0,
+          "mean_absolute_beta_change": 0.008471956342458726,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "sole_pair_identity",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{ks,ic}": 1711,
+          "{ks} + {ic}": 289
+        },
+        "cluster_decision_counts": {
+          "fully_shared": 230,
+          "partially_shared": 1481,
+          "independent": 578
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{ks,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"ic\"], \"diameter\": 0.2576218843460083, \"beta\": 1.0, \"decision\": \"fully_shared\"}]",
+            "distance_ks_ic": 0.2576218843460083
+          },
+          {
+            "row": 1,
+            "grouping": "{ks,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"ic\"], \"diameter\": 0.45371609926223755, \"beta\": 0.23141950368881226, \"decision\": \"partially_shared\"}]",
+            "distance_ks_ic": 0.45371609926223755
+          },
+          {
+            "row": 2,
+            "grouping": "{ks} + {ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"ks\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}, {\"tasks\": [\"ic\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_ks_ic": 0.5242370963096619
+          },
+          {
+            "row": 3,
+            "grouping": "{ks,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"ic\"], \"diameter\": 0.40950316190719604, \"beta\": 0.4524841904640198, \"decision\": \"partially_shared\"}]",
+            "distance_ks_ic": 0.40950316190719604
+          },
+          {
+            "row": 4,
+            "grouping": "{ks,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"ic\"], \"diameter\": 0.41537654399871826, \"beta\": 0.4231172800064087, \"decision\": \"partially_shared\"}]",
+            "distance_ks_ic": 0.41537654399871826
+          },
+          {
+            "row": 5,
+            "grouping": "{ks,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"ks\", \"ic\"], \"diameter\": 0.3611120879650116, \"beta\": 0.694439560174942, \"decision\": \"partially_shared\"}]",
+            "distance_ks_ic": 0.3611120879650116
+          }
+        ]
+      }
+    },
+    "si_er": {
+      "gpu": 1,
+      "log": "improvements/clustering/logs/si_er_complete_linkage_gpu1_seed42_30ep_20261129T191440Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_er/2026_11_29_19_14_49",
+      "test": {
+        "best": {
+          "tasks": {
+            "si": {
+              "loss": 0.478884,
+              "accuracy": 0.971397,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.619413,
+              "accuracy": 0.793852,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.960245,
+          "macro_accuracy": 0.8826244999999999,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_er/2026_11_29_19_14_49/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "si": {
+              "loss": 0.478884,
+              "accuracy": 0.971397,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.619413,
+              "accuracy": 0.793852,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.960245,
+          "macro_accuracy": 0.8826244999999999,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_er/2026_11_29_19_14_49/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "si": {
+              "loss": 0.478884,
+              "accuracy": 0.971397,
+              "samples": 8251
+            },
+            "er": {
+              "loss": 0.619413,
+              "accuracy": 0.793852,
+              "samples": 553
+            }
+          },
+          "accuracy_all": 0.960245,
+          "macro_accuracy": 0.8826244999999999,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_er/2026_11_29_19_14_49/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "si_er",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "si",
+            "er"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 4000,
+          "cluster_size_counts": {
+            "2": 1922,
+            "1": 156
+          },
+          "clusters_per_row_distribution": {
+            "1": 1922,
+            "2": 78
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 22,
+            "partially_shared": 3822,
+            "independent": 156
+          },
+          "rows_with_any_sharing": 1922,
+          "rows_without_sharing": 78,
+          "pair_co_membership_counts": {
+            "si_er": 1922
+          },
+          "shared_pair_co_membership_counts": {
+            "si_er": 1922
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.48191075946390627,
+            "median": 0.4969500005245209,
+            "std": 0.24075829152781375,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 1.0,
+          "mean_absolute_beta_change": 0.02576248799264431,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "sole_pair_identity",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{si,er}": 1922,
+          "{si} + {er}": 78
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 1911,
+          "independent": 156,
+          "fully_shared": 11
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{si,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\"], \"diameter\": 0.42517828941345215, \"beta\": 0.37410855293273926, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.42517828941345215
+          },
+          {
+            "row": 1,
+            "grouping": "{si,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\"], \"diameter\": 0.4174531102180481, \"beta\": 0.4127344489097595, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.4174531102180481
+          },
+          {
+            "row": 2,
+            "grouping": "{si,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\"], \"diameter\": 0.39625006914138794, \"beta\": 0.5187496542930603, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.39625006914138794
+          },
+          {
+            "row": 3,
+            "grouping": "{si,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\"], \"diameter\": 0.4386865794658661, \"beta\": 0.30656710267066956, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.4386865794658661
+          },
+          {
+            "row": 4,
+            "grouping": "{si,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\"], \"diameter\": 0.4174996614456177, \"beta\": 0.4125016927719116, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.4174996614456177
+          },
+          {
+            "row": 5,
+            "grouping": "{si,er}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"er\"], \"diameter\": 0.39057397842407227, \"beta\": 0.5471301078796387, \"decision\": \"partially_shared\"}]",
+            "distance_si_er": 0.39057397842407227
+          }
+        ]
+      }
+    },
+    "si_ic": {
+      "gpu": 1,
+      "log": "improvements/clustering/logs/si_ic_complete_linkage_gpu1_seed42_30ep_20261129T195322Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_ic/2026_11_29_19_53_36",
+      "test": {
+        "best": {
+          "tasks": {
+            "si": {
+              "loss": 0.481738,
+              "accuracy": 0.978912,
+              "samples": 8251
+            },
+            "ic": {
+              "loss": 0.172998,
+              "accuracy": 0.990509,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.982564,
+          "macro_accuracy": 0.9847105,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_ic/2026_11_29_19_53_36/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "si": {
+              "loss": 0.481738,
+              "accuracy": 0.978912,
+              "samples": 8251
+            },
+            "ic": {
+              "loss": 0.172998,
+              "accuracy": 0.990509,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.982564,
+          "macro_accuracy": 0.9847105,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_ic/2026_11_29_19_53_36/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "si": {
+              "loss": 0.478753,
+              "accuracy": 0.97879,
+              "samples": 8251
+            },
+            "ic": {
+              "loss": 0.195643,
+              "accuracy": 0.985763,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.980986,
+          "macro_accuracy": 0.9822765,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/si_ic/2026_11_29_19_53_36/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "si_ic",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "si",
+            "ic"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 4000,
+          "cluster_size_counts": {
+            "2": 1612,
+            "1": 776
+          },
+          "clusters_per_row_distribution": {
+            "1": 1612,
+            "2": 388
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 10,
+            "partially_shared": 3214,
+            "independent": 776
+          },
+          "rows_with_any_sharing": 1612,
+          "rows_without_sharing": 388,
+          "pair_co_membership_counts": {
+            "si_ic": 1612
+          },
+          "shared_pair_co_membership_counts": {
+            "si_ic": 1612
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.2814917505532503,
+            "median": 0.2647686004638672,
+            "std": 0.2327756973294532,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 1.0,
+          "mean_absolute_beta_change": 0.01960344000160694,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "sole_pair_identity",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{si,ic}": 1612,
+          "{si} + {ic}": 388
+        },
+        "cluster_decision_counts": {
+          "partially_shared": 1607,
+          "independent": 776,
+          "fully_shared": 5
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{si,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"ic\"], \"diameter\": 0.44286543130874634, \"beta\": 0.2856728434562683, \"decision\": \"partially_shared\"}]",
+            "distance_si_ic": 0.44286543130874634
+          },
+          {
+            "row": 1,
+            "grouping": "{si,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"ic\"], \"diameter\": 0.43677717447280884, \"beta\": 0.3161141276359558, \"decision\": \"partially_shared\"}]",
+            "distance_si_ic": 0.43677717447280884
+          },
+          {
+            "row": 2,
+            "grouping": "{si} + {ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}, {\"tasks\": [\"ic\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_si_ic": 0.5836839079856873
+          },
+          {
+            "row": 3,
+            "grouping": "{si} + {ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}, {\"tasks\": [\"ic\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_si_ic": 0.5081952214241028
+          },
+          {
+            "row": 4,
+            "grouping": "{si} + {ic}",
+            "cluster_count": 2,
+            "groups": "[{\"tasks\": [\"si\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}, {\"tasks\": [\"ic\"], \"diameter\": 0.0, \"beta\": 0.0, \"decision\": \"independent\"}]",
+            "distance_si_ic": 0.5167419910430908
+          },
+          {
+            "row": 5,
+            "grouping": "{si,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"si\", \"ic\"], \"diameter\": 0.4679805040359497, \"beta\": 0.16009747982025146, \"decision\": \"partially_shared\"}]",
+            "distance_si_ic": 0.4679805040359497
+          }
+        ]
+      }
+    },
+    "er_ic": {
+      "gpu": 1,
+      "log": "improvements/clustering/logs/er_ic_complete_linkage_gpu1_seed42_30ep_20261129T203806Z.log",
+      "results": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/er_ic/2026_11_29_20_38_16",
+      "test": {
+        "best": {
+          "tasks": {
+            "er": {
+              "loss": 0.630214,
+              "accuracy": 0.768535,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.261401,
+              "accuracy": 0.989191,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.961114,
+          "macro_accuracy": 0.878863,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/er_ic/2026_11_29_20_38_16/eval_metrics_best.txt"
+        },
+        "opt": {
+          "tasks": {
+            "er": {
+              "loss": 0.630214,
+              "accuracy": 0.768535,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.261401,
+              "accuracy": 0.989191,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.961114,
+          "macro_accuracy": 0.878863,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/er_ic/2026_11_29_20_38_16/eval_metrics_opt.txt"
+        },
+        "epoch": {
+          "tasks": {
+            "er": {
+              "loss": 0.630214,
+              "accuracy": 0.768535,
+              "samples": 553
+            },
+            "ic": {
+              "loss": 0.261401,
+              "accuracy": 0.989191,
+              "samples": 3793
+            }
+          },
+          "accuracy_all": 0.961114,
+          "macro_accuracy": 0.878863,
+          "source": "improvements/clustering/logs/epoch30/task_combinations/complete_linkage/results/er_ic/2026_11_29_20_38_16/eval_metrics_epoch.txt"
+        }
+      },
+      "cluster_audit": {
+        "summary": {
+          "task_type": "er_ic",
+          "sharing_granularity": "row",
+          "strategy": "complete_linkage",
+          "tasks": [
+            "er",
+            "ic"
+          ],
+          "frozen": true,
+          "frozen_epoch": 4,
+          "freeze_reason": "assignment stability reached",
+          "num_rows": 2000,
+          "task_row_memberships": 4000,
+          "cluster_size_counts": {
+            "2": 1950,
+            "1": 100
+          },
+          "clusters_per_row_distribution": {
+            "1": 1950,
+            "2": 50
+          },
+          "task_row_membership_counts": {
+            "fully_shared": 1180,
+            "partially_shared": 2720,
+            "independent": 100
+          },
+          "rows_with_any_sharing": 1950,
+          "rows_without_sharing": 50,
+          "pair_co_membership_counts": {
+            "er_ic": 1950
+          },
+          "shared_pair_co_membership_counts": {
+            "er_ic": 1950
+          },
+          "full_share_max_relative_distance": 0.3,
+          "independent_min_relative_distance": 0.5,
+          "beta_task_membership_statistics": {
+            "mean": 0.7238409970700741,
+            "median": 0.8022786676883698,
+            "std": 0.2893340213227003,
+            "min": 0.0,
+            "max": 1.0
+          }
+        },
+        "warmup": {
+          "actual_warmup_epochs": 4,
+          "freeze_reason": "assignment stability reached",
+          "partition_agreement": 1.0,
+          "mean_absolute_beta_change": 0.021156854346394537,
+          "minimum_epochs": 3,
+          "maximum_epochs": 10,
+          "partition_threshold": 0.9,
+          "beta_change_threshold": null,
+          "assignment_basis": "sole_pair_identity",
+          "patience": 2
+        },
+        "grouping_patterns": {
+          "{er,ic}": 1950,
+          "{er} + {ic}": 50
+        },
+        "cluster_decision_counts": {
+          "fully_shared": 590,
+          "partially_shared": 1360,
+          "independent": 100
+        },
+        "verified_rows": 2000,
+        "replay_source": "normalized distances at freeze epoch",
+        "first_rows": [
+          {
+            "row": 0,
+            "grouping": "{er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"er\", \"ic\"], \"diameter\": 0.2839280068874359, \"beta\": 1.0, \"decision\": \"fully_shared\"}]",
+            "distance_er_ic": 0.2839280068874359
+          },
+          {
+            "row": 1,
+            "grouping": "{er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"er\", \"ic\"], \"diameter\": 0.2786148488521576, \"beta\": 1.0, \"decision\": \"fully_shared\"}]",
+            "distance_er_ic": 0.2786148488521576
+          },
+          {
+            "row": 2,
+            "grouping": "{er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"er\", \"ic\"], \"diameter\": 0.48998019099235535, \"beta\": 0.05009904503822327, \"decision\": \"partially_shared\"}]",
+            "distance_er_ic": 0.48998019099235535
+          },
+          {
+            "row": 3,
+            "grouping": "{er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"er\", \"ic\"], \"diameter\": 0.41773366928100586, \"beta\": 0.4113316535949707, \"decision\": \"partially_shared\"}]",
+            "distance_er_ic": 0.41773366928100586
+          },
+          {
+            "row": 4,
+            "grouping": "{er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"er\", \"ic\"], \"diameter\": 0.47105827927589417, \"beta\": 0.14470860362052917, \"decision\": \"partially_shared\"}]",
+            "distance_er_ic": 0.47105827927589417
+          },
+          {
+            "row": 5,
+            "grouping": "{er,ic}",
+            "cluster_count": 1,
+            "groups": "[{\"tasks\": [\"er\", \"ic\"], \"diameter\": 0.4434383809566498, \"beta\": 0.2828080952167511, \"decision\": \"partially_shared\"}]",
+            "distance_er_ic": 0.4434383809566498
+          }
+        ]
+      }
+    }
+  }
+}

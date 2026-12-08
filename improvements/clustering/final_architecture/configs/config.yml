@@ -1,0 +1,80 @@
+# Selected Run 06 architecture. Relative output paths refer to final_architecture/.
+task_type: ks_si_er
+seed: 42
+log_level: INFO
+
+device:
+  type: cuda
+  index: 1
+
+paths:
+  root_data_path: ~/voice_dataset
+  root_emb_path: ~/dataset/embedding
+  results_root: results
+  checkpoints_root: checkpoints
+
+upstream:
+  model_type: wavlm_large
+  selected_transformer_layers: all
+
+dataset:
+  subset_percentage: 100
+  ignore_index: -1
+
+pooling:
+  frame_pooling_type: mean
+  frame_pooling_param: null
+  layer_pooling_type: auto
+  layer_pooling_param: 0.01
+
+model:
+  embedding_dim_shared1: 512
+  embedding_dim_shared2: 2000
+  dropout_prob_shared1: 0.4
+  dropout_prob_shared2: 0.6
+
+ncmtl:
+  alpha: 0.001
+  cluster_full_share_max_relative_distance: 0.25
+  cluster_independent_min_relative_distance: 0.40
+  row_warmup_beta_change_threshold: 0.02
+  row_cluster_chunk_size: 128
+  row_warmup_min_epochs: 3
+  row_warmup_max_epochs: 10
+  row_warmup_stability_threshold: 0.90
+  row_warmup_stability_patience: 2
+  log_candidate_row_distances: true
+
+training:
+  num_epochs: 30
+  batch_size: 2048
+  learning_rate: 0.0025
+  label_smoothing: 0.1
+  gradient_clip_norm: null
+  weight_decay: 0.00000005
+  saved_checkpoint_count: 3
+  shuffle_train: true
+  shuffle_val: false
+  pin_memory: false
+  drop_last_train: true
+  drop_last_val: false
+  num_workers: 0
+  scheduler_patience: 3
+  scheduler_factor: 0.5
+  l1_lambda: 0.0000001
+  l2_lambda: 0.00001
+
+evaluation:
+  batch_size: 2048
+  shuffle: false
+  pin_memory: false
+  drop_last: false
+  num_workers: 0
+
+tensorboard:
+  enabled: false
+
+mlflow:
+  enabled: true
+  tracking_uri: https://dagshub.com/Ke-vin-S/wavCSE.mlflow
+  experiment_name: wavcse-ncmtl

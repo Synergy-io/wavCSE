@@ -1,4 +1,4 @@
-"""Train and evaluate the three-task NCMTL downstream model.
+"""Train and evaluate NCMTL for any subset of KS, SI, and ER.
 
 Usage from this directory:
     python run.py --task_type ks_si_er --config configs/ncmtl_config.yml --device_index 0
@@ -8,6 +8,7 @@ be invoked from another working directory.
 """
 
 import argparse
+import json
 import logging
 import os
 import sys
@@ -82,21 +83,22 @@ def _log_final_mlflow_state(trainer, model):
                 mlflow.log_artifact(path, artifact_path="checkpoints")
 
         mlflow.log_param("sharing_granularity", trainer.sharing_granularity)
-        if trainer.sharing_granularity == "row":
+        mlflow.log_param("row_assignment_strategy", trainer.row_assignment_strategy)
+        if trainer.sharing_granularity == "row" and trainer.row_task_sharing is not None:
+            count_prefix = "row_pair_co_membership_count" if trainer.row_assignment_strategy == "complete_linkage" else "row_pair_count"
             for pair, count in trainer.row_task_sharing.assignment_counts().items():
-                mlflow.log_param(f"row_pair_count_{pair}", count)
+                mlflow.log_param(f"{count_prefix}_{pair}", count)
+            count_prefix = "shared_row_pair_co_membership_count" if trainer.row_assignment_strategy == "complete_linkage" else "shared_row_pair_count"
             for pair, count in trainer.row_task_sharing.shared_assignment_counts().items():
-                mlflow.log_param(f"shared_row_pair_count_{pair}", count)
-            mlflow.log_param(
-                "row_min_relative_margin", trainer.row_min_relative_margin
-            )
+                mlflow.log_param(f"{count_prefix}_{pair}", count)
             mlflow.log_param("row_sharing_mode", trainer.row_sharing_mode)
-            mlflow.log_param(
-                "row_soft_min_margin", trainer.row_soft_min_margin
-            )
-            mlflow.log_param(
-                "row_soft_full_margin", trainer.row_soft_full_margin
-            )
+            if trainer.row_assignment_strategy == "complete_linkage":
+                mlflow.log_param("cluster_full_distance", trainer.row_task_sharing.full_distance)
+                mlflow.log_param("cluster_independent_distance", trainer.row_task_sharing.independent_distance)
+            else:
+                mlflow.log_param("row_min_relative_margin", trainer.row_min_relative_margin)
+                mlflow.log_param("row_soft_min_margin", trainer.row_soft_min_margin)
+                mlflow.log_param("row_soft_full_margin", trainer.row_soft_full_margin)
             mlflow.log_param(
                 "clusters_frozen", trainer.row_task_sharing.initialized
             )
@@ -104,7 +106,7 @@ def _log_final_mlflow_state(trainer, model):
                 "cluster_frozen_epoch",
                 trainer.row_task_sharing.assignment_epoch,
             )
-        else:
+        elif trainer.sharing_granularity == "matrix":
             state = model.get_cluster_state()
             for task, cluster in zip(trainer.task_array, state["assignments"]):
                 mlflow.log_param(f"final_cluster_{task}", cluster)
@@ -120,13 +122,13 @@ def _log_final_mlflow_state(trainer, model):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Train and evaluate the three-task wavCSE-NCMTL model"
+        description="Train and evaluate the wavCSE-NCMTL model"
     )
     parser.add_argument(
         "--task_type",
         type=str,
         default="ks_si_er",
-        help="NCMTL v1 supports only ks_si_er",
+        help="Unique tasks from ks, si, er, ic, separated by underscores",
     )
     parser.add_argument(
         "--config",
@@ -148,11 +150,15 @@ def main():
     )
     args = parser.parse_args()
 
-    if args.task_type != "ks_si_er":
-        parser.error("NCMTL v1 supports only --task_type ks_si_er")
+    tasks = args.task_type.split("_")
+    if not tasks or len(tasks) != len(set(tasks)) or not set(tasks) <= DownstreamMultiTaskModelNCMTL.SUPPORTED_TASKS:
+        parser.error("--task_type must contain unique tasks from ks, si, er, ic")
 
     load_dotenv(os.path.join(_REPO_ROOT, ".env"))
     cfg = load_config(args.config)
+    if cfg.get("paths", {}).get("partition_by_task", False):
+        for key in ("results_root", "checkpoints_root"):
+            cfg["paths"][key] = os.path.join(cfg["paths"][key], args.task_type)
 
     seed = args.seed if args.seed is not None else cfg.get("seed", 42)
     set_seed(seed)
@@ -226,6 +232,9 @@ def main():
             ncmtl_cfg=cfg["ncmtl"],
             tensorboard_cfg=cfg.get("tensorboard", {}),
         )
+        if trainer.row_assignment_strategy == "complete_linkage":
+            with open(os.path.join(trainer.results_dir, "run_configuration.json"), "w") as handle:
+                json.dump({"task_type": args.task_type, "device_index": device_index, "config": cfg}, handle, indent=2)
         trainer.train()
 
         run_id = os.path.basename(trainer.results_dir)
