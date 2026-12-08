@@ -8,6 +8,7 @@ be invoked from another working directory.
 """
 
 import argparse
+import json
 import logging
 import os
 import sys
@@ -82,21 +83,22 @@ def _log_final_mlflow_state(trainer, model):
                 mlflow.log_artifact(path, artifact_path="checkpoints")
 
         mlflow.log_param("sharing_granularity", trainer.sharing_granularity)
+        mlflow.log_param("row_assignment_strategy", trainer.row_assignment_strategy)
         if trainer.sharing_granularity == "row" and trainer.row_task_sharing is not None:
+            count_prefix = "row_pair_co_membership_count" if trainer.row_assignment_strategy == "complete_linkage" else "row_pair_count"
             for pair, count in trainer.row_task_sharing.assignment_counts().items():
-                mlflow.log_param(f"row_pair_count_{pair}", count)
+                mlflow.log_param(f"{count_prefix}_{pair}", count)
+            count_prefix = "shared_row_pair_co_membership_count" if trainer.row_assignment_strategy == "complete_linkage" else "shared_row_pair_count"
             for pair, count in trainer.row_task_sharing.shared_assignment_counts().items():
-                mlflow.log_param(f"shared_row_pair_count_{pair}", count)
-            mlflow.log_param(
-                "row_min_relative_margin", trainer.row_min_relative_margin
-            )
+                mlflow.log_param(f"{count_prefix}_{pair}", count)
             mlflow.log_param("row_sharing_mode", trainer.row_sharing_mode)
-            mlflow.log_param(
-                "row_soft_min_margin", trainer.row_soft_min_margin
-            )
-            mlflow.log_param(
-                "row_soft_full_margin", trainer.row_soft_full_margin
-            )
+            if trainer.row_assignment_strategy == "complete_linkage":
+                mlflow.log_param("cluster_full_distance", trainer.row_task_sharing.full_distance)
+                mlflow.log_param("cluster_independent_distance", trainer.row_task_sharing.independent_distance)
+            else:
+                mlflow.log_param("row_min_relative_margin", trainer.row_min_relative_margin)
+                mlflow.log_param("row_soft_min_margin", trainer.row_soft_min_margin)
+                mlflow.log_param("row_soft_full_margin", trainer.row_soft_full_margin)
             mlflow.log_param(
                 "clusters_frozen", trainer.row_task_sharing.initialized
             )
@@ -230,6 +232,9 @@ def main():
             ncmtl_cfg=cfg["ncmtl"],
             tensorboard_cfg=cfg.get("tensorboard", {}),
         )
+        if trainer.row_assignment_strategy == "complete_linkage":
+            with open(os.path.join(trainer.results_dir, "run_configuration.json"), "w") as handle:
+                json.dump({"task_type": args.task_type, "device_index": device_index, "config": cfg}, handle, indent=2)
         trainer.train()
 
         run_id = os.path.basename(trainer.results_dir)

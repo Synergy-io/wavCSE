@@ -17,6 +17,7 @@ from improvements.clustering.utils.candidate_row_distances import (
     CandidateRowDistanceLogger,
 )
 from improvements.clustering.utils.row_task_sharing import RowTaskSharing
+from improvements.clustering.utils.row_cluster_sharing import RowClusterSharing
 
 
 class MultiTasksModelTrainerNCMTL(MultiTasksModelTrainer):
@@ -53,6 +54,11 @@ class MultiTasksModelTrainerNCMTL(MultiTasksModelTrainer):
         ).strip().lower()
         if self.sharing_granularity not in {"matrix", "row"}:
             raise ValueError("sharing_granularity must be 'matrix' or 'row'")
+        self.row_assignment_strategy = ncmtl_cfg.get("row_assignment_strategy", "closest_pair")
+        if self.row_assignment_strategy not in {"closest_pair", "complete_linkage"}:
+            raise ValueError("row_assignment_strategy must be closest_pair or complete_linkage")
+        if self.row_assignment_strategy == "complete_linkage" and self.sharing_granularity != "row":
+            raise ValueError("complete_linkage requires sharing_granularity: row")
         self.num_clusters = int(ncmtl_cfg.get("num_clusters", 2))
         self.cluster_every_n_batches = int(
             ncmtl_cfg.get("cluster_every_n_batches", 1)
@@ -130,8 +136,15 @@ class MultiTasksModelTrainerNCMTL(MultiTasksModelTrainer):
             if self.log_candidate_row_distances and self.num_tasks > 1
             else None
         )
+        sharing_class = RowClusterSharing if self.row_assignment_strategy == "complete_linkage" else RowTaskSharing
+        cluster_options = ({
+            "cluster_full_share_max_relative_distance": ncmtl_cfg.get("cluster_full_share_max_relative_distance", 0.30),
+            "cluster_independent_min_relative_distance": ncmtl_cfg.get("cluster_independent_min_relative_distance", 0.50),
+            "warmup_beta_change_threshold": ncmtl_cfg.get("row_warmup_beta_change_threshold"),
+            "row_chunk_size": ncmtl_cfg.get("row_cluster_chunk_size", 128),
+        } if self.row_assignment_strategy == "complete_linkage" else {})
         self.row_task_sharing = (
-            RowTaskSharing(
+            sharing_class(
                 self.results_dir,
                 self.task_array,
                 warmup_mode=self.row_warmup_mode,
@@ -149,10 +162,13 @@ class MultiTasksModelTrainerNCMTL(MultiTasksModelTrainer):
                 pair_independent_min_relative_distance=ncmtl_cfg.get(
                     "pair_independent_min_relative_distance", 0.20
                 ),
+                **cluster_options,
             )
             if self.sharing_granularity == "row" and self.num_tasks > 1
             else None
         )
+
+        logging.info("ncmtl_row_assignment_strategy | strategy=%s", self.row_assignment_strategy)
 
         logging.info(
             "ncmtl_start | candidate_dim=%d | identical_candidate_initialization=%s | "
@@ -403,6 +419,12 @@ class MultiTasksModelTrainerNCMTL(MultiTasksModelTrainer):
                     epoch=self.current_epoch,
                     batch=self.current_batch,
                 )
+                if self.row_assignment_strategy == "complete_linkage" and self.row_task_sharing is not None:
+                    self.row_task_sharing.capture_distance_diagnostics(
+                        self.model.get_candidate_weight_tensors(), self.current_epoch, self.current_batch)
+            if self.row_assignment_strategy == "complete_linkage" and self.current_batch == self._expected_training_batches:
+                logging.info("ncmtl_cluster_penalty | epoch=%d | unscaled=%g | alpha_scaled=%g",
+                             self.current_epoch, float(cluster_loss.detach()), float(self.alpha * cluster_loss.detach()))
             if self._should_recluster():
                 self._update_cluster_state()
                 self._write_cluster_history(float(cluster_loss.detach().item()))
@@ -457,6 +479,12 @@ class MultiTasksModelTrainerNCMTL(MultiTasksModelTrainer):
         return super()._epoch_report_line(epoch, phase, stats)
 
     def _write_cluster_summary(self) -> None:
+        if self.row_assignment_strategy == "complete_linkage" and self.row_task_sharing is not None:
+            summary = {"task_type": self.task_type, "sharing_granularity": "row",
+                       **self.row_task_sharing.summary()}
+            with open(self.cluster_summary_path, "w") as summary_file:
+                json.dump(summary, summary_file, indent=2)
+            return
         if self.sharing_granularity == "row" and self.row_task_sharing is None:
             summary = {
                 "task_type": self.task_type,

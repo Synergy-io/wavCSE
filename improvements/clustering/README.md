@@ -4,17 +4,24 @@ Owner: Induwara
 MTL branch: Task Clustering
 
 This folder implements NCMTL for keyword spotting (`ks`), speaker
-identification (`si`), and emotion recognition (`er`). Use any nonempty
-combination of these tasks in `--task_type`, without duplicates. Intent
-classification is not supported.
+identification (`si`), emotion recognition (`er`), and intent classification
+(`ic`, Fluent Speech Commands, 31 classes). Use any nonempty combination of
+these tasks in `--task_type`, without duplicates.
 
 ## Architecture
+
+Optional strategy: [row-wise complete-linkage soft sharing](docs/row_cluster_sharing_README.md).
+Set `ncmtl.row_assignment_strategy: complete_linkage` for multiple variable-size
+clusters per row and distance-based beta. Existing configs default to the
+original closest-pair method. A separate config and runner are provided in
+`configs/task_combinations/complete_linkage_seed42_30ep.yml` and
+`configs/task_combinations/run_complete_linkage_30ep.sh`.
 
 The baseline FC1, layer pooling, and FC2 path remains shared. After the
 2000-dimensional FC2 representation, every task has a cluster candidate layer
 with shape `2000 -> 2000` and no bias. Its dimension is derived automatically
 from the actual FC2 output dimension, so NCMTL introduces clustering without an
-additional representation bottleneck. K-Means++ groups only the three candidate
+additional representation bottleneck. In matrix mode, K-Means++ groups the candidate
 weight matrices. Tasks in a cluster are projected to their exact PyTorch mean
 after optimizer updates, while the final classifiers remain task-specific.
 
@@ -51,12 +58,32 @@ clustering/
 These values are initial experiment settings, not claimed optimal values.
 
 The 30-epoch, full-layer task-combination run is configured in
-`configs/task_combinations/soft_margin_all_layers_seed42_30ep.yml`. Run all six
-single and pairwise selections sequentially with
+`configs/task_combinations/soft_margin_all_layers_seed42_30ep.yml`. Run the seven
+original task selections sequentially with
 `bash configs/task_combinations/run_task_combinations_30ep.sh 0` from this
 directory. The script starts with `ks_si_er`, then runs the three pairs and
 the three single tasks. The GPU index is the script's optional argument. Console logs and
-training results are under `logs/epoch30/task_combinations/`.
+training results are under `logs/epoch30/task_combinations/`; console and
+application logs remain directly in `logs/`.
+
+For the eight new selections involving IC, run:
+
+```bash
+nohup bash configs/task_combinations/run_ic_combinations_30ep.sh 1 \
+  > logs/ic_combinations_launcher.log 2>&1 < /dev/null &
+disown
+```
+
+This uses `ic_combinations_seed42_30ep.yml`, with 30 epochs, seed 42, and all
+WavLM Large embedding rows. The sequence is `ks_si_er_ic`, `ks_si_ic`,
+`ks_er_ic`, `si_er_ic`, `ks_ic`, `si_ic`, `er_ic`, `ic`. Results are separate
+under `logs/epoch30/task_combinations/with_ic/results/<task>/<timestamp>/`;
+checkpoints use `checkpoints_ncmtl_task_combinations_with_ic_30ep`.
+Pairs use distance thresholds 0.30/0.50. Three or four tasks use closest-pair
+confidence thresholds 0.05/0.20. Four tasks compare all six pairs and share
+only the selected pair per row, leaving the other two rows independent.
+The current pairwise adaptive warm-up checks pair identity, so it ends after
+epoch 4 under this config; it does not measure stability of the distances.
 
 With two tasks, the one candidate pair uses normalized row distance to gate
 sharing after adaptive warm-up: close rows share, distant rows stay independent,
