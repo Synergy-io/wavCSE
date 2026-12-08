@@ -157,6 +157,11 @@ class Pooling(nn.Module):
     def weighted_pooling(self, x, d):
         # x: [B, L, D], pool over L
         self._last_aux = {}
+        if x.size(d) != self.position_weights.numel():
+            raise ValueError(
+                f"weighted pooling expected {self.position_weights.numel()} layers, "
+                f"got {x.size(d)}"
+            )
 
         w = F.softmax(self.position_weights, dim=0)          # [L]
         out = torch.sum(x * w.view(1, -1, 1), dim=d)         # [B, D]
@@ -169,6 +174,11 @@ class Pooling(nn.Module):
     # ---------------- gated (your vector gate variant) ----------------
     def gated_pooling(self, x, d):
         self._last_aux = {}
+        if x.size(d) != self.position_weights.numel():
+            raise ValueError(
+                f"gated pooling expected {self.position_weights.numel()} layers, "
+                f"got {x.size(d)}"
+            )
 
         avg = x.mean(dim=d)                 # [B, D]
         mx = x.max(dim=d).values            # [B, D]

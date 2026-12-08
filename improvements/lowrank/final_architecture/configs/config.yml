@@ -1,0 +1,66 @@
+log_level: INFO
+seed: 42
+
+tasks:
+  enabled: [ks, si, er]
+
+device:
+  type: cuda
+  index: 0
+
+paths:
+  root_data_path: ~/voice_dataset
+  root_emb_path: ~/dataset/embedding
+  results_root: results
+  checkpoints_root: checkpoints
+
+upstream:
+  model_type: wavlm_large
+  selected_transformer_layers: all
+
+dataset:
+  subset_percentage: 100
+  ignore_index: -1
+
+pooling:
+  frame_pooling_type: mean
+  frame_pooling_param: null
+  layer_pooling_type: weighted
+  layer_pooling_param: null
+
+model:
+  embedding_dim_shared1: 512
+  embedding_dim_shared2: 2000
+  adapter_dim: 2000
+  dropout_prob_shared1: 0.4
+  dropout_prob_shared2: 0.6
+
+ramusa:
+  lambda: 0.1
+  tau: 1.0
+  num_stages: 8
+  epochs_per_stage: 4
+
+training:
+  num_epochs: 32
+  batch_size: 2048
+  learning_rate: 0.0025
+  label_smoothing: 0.1
+  weight_decay: 0.00000005
+  shuffle_train: true
+  shuffle_val: false
+  pin_memory: false
+  drop_last_train: true
+  drop_last_val: false
+  num_workers: 0
+  scheduler_patience: 3
+  scheduler_factor: 0.5
+  l1_lambda: 0.0000001
+  l2_lambda: 0.00001
+
+evaluation:
+  batch_size: 2048
+  shuffle: false
+  pin_memory: false
+  drop_last: false
+  num_workers: 0
